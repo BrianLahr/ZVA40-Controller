@@ -1,0 +1,10 @@
+venv/
+venv_vna/
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+Installer/
+*.exe
+NI4882_1760f0/
