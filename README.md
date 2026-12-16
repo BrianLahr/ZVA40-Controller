@@ -4,7 +4,7 @@ Aquisição de parâmetros S (S11, S21) no analisador de redes **Rohde & Schwarz
 
 **Baixar o instalador:** [última versão](https://github.com/BrianLahr/ZVA40-Controller-releases/releases/latest) (Windows 10/11, 64 bits). Depois de instalado, o programa se atualiza sozinho.
 
-> A versão 4 é uma reescrita completa. A v3 (arquivo único `zva40_controller.py`) continua na branch `main` até a v4 ser validada no VNA.
+> A versão 4 é uma reescrita completa. A v3 (arquivo único) está em `old/GUI_ZVA40_v3.py` e no commit `2cff3b0`, caso seja preciso voltar a ela.
 
 ## O que mudou em relação à v3
 
