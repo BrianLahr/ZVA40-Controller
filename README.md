@@ -150,11 +150,13 @@ freq_hz = s21.columns[3:].astype(float)
 feat = pd.read_csv("features.csv", parse_dates=["timestamp"])
 ```
 
-## Protocolo de validação no VNA real
+## Validação no VNA real
 
-Faça uma vez, antes de confiar a primeira medição longa à v4. Se algum item falhar, use a v3 (`git switch main`) e anote o que aconteceu.
+**Situação:** em 16/12/2026 a v4 mediu no ZVA40 real ligado por **cabo de rede** (`TCPIP0::<ip>::inst0::INSTR`) e já foi usada em medições do experimento. A ligação por **GPIB** com o adaptador NI GPIB-USB-B ainda não foi testada com a v4: o NI-488.2 18.x não reconhece esse adaptador (é preciso o 17.6).
 
-1. **Conexão:** conecte em `GPIB0::20::INSTR`. O `*IDN?` do ZVA deve aparecer abaixo do botão, o selo deve dizer **Conectado** e a aba Log não deve ter avisos em vermelho.
+Use o roteiro abaixo ao ligar o programa a outro VNA ou computador, depois de mudanças no driver, ou para conferir um item específico. Se algo falhar, anote o que aconteceu; a v3 continua em `old/GUI_ZVA40_v3.py`.
+
+1. **Conexão:** conecte em `TCPIP0::<ip>::inst0::INSTR` (rede) ou `GPIB0::20::INSTR` (GPIB). O `*IDN?` do ZVA deve aparecer abaixo do botão, o selo deve dizer **Conectado** e a aba Log não deve ter avisos em vermelho.
 2. **Calibração:** com o VNA calibrado, o selo deve ficar verde. Clique em **Faixa da calibração** e confira se os campos recebem a faixa que você calibrou. Se aparecer um aviso de que o firmware não informa a faixa, tudo bem: o selo fica em **Calibração ligada**.
 3. **Mesmos dados da tela:** faça uma medição única de S11 e S21. Na tela do ZVA devem aparecer os traços `ZCTL_S11` e `ZCTL_S21`. Ponha um marcador do VNA na ressonância e compare com o marcador do gráfico: a frequência e o nível devem bater, dentro do ruído.
 4. **Padrões conhecidos:** com um cabo *thru* entre as portas, |S21| ≈ 0 dB. Com *open* ou *short* na porta 1, |S11| ≈ 0 dB. Isso confirma que os dados saem corrigidos.
@@ -163,7 +165,7 @@ Faça uma vez, antes de confiar a primeira medição longa à v4. Se algum item 
 7. **Queda de comunicação (opcional):** numa sessão de teste, desconecte o cabo GPIB por cerca de 30 s. O selo deve mostrar "reconectando" e, ao reconectar o cabo, a medição deve continuar sozinha. Confira `events.csv`.
 8. **Transferência binária (opcional):** repita o item 3 com **Transferência binária** ligada. Se houver erro, deixe desligada: a diferença de velocidade é pequena.
 
-Comandos SCPI que o simulador aceita mas que ainda **não foram confirmados no ZVA real**:
+Comandos SCPI que podem não existir em todo firmware (o programa trata a falta sozinho; se a aba Log mostrar aviso sobre eles, anote):
 - `SENS1:CORR:DATA:PAR?`, usado para saber a faixa calibrada. Se o firmware não tiver esse comando, o programa trata a falta sozinho.
 - `DISP:WIND1:TRAC:EFE`, usado para mostrar os traços na tela. Se falhar, só gera um aviso, e os dados continuam sendo medidos.
 
