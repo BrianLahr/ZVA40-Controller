@@ -8,3 +8,7 @@ dist/
 Installer/
 *.exe
 NI4882_1760f0/
+
+# testes
+smoke_out/
+.pytest_cache/
